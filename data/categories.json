@@ -1,0 +1,13 @@
+[
+ {"id":"silent_tool","name":"A tool failed quietly","help":"It errored, returned nothing or did nothing, and nobody was told."},
+ {"id":"bad_data","name":"The data was wrong","help":"Old, missing, cut off or mixed up before the model saw it."},
+ {"id":"ignored_evidence","name":"The model misread good evidence","help":"The right facts were in front of it and it still got it wrong."},
+ {"id":"made_up","name":"The model made something up","help":"A fact, a tool or a result that did not exist."},
+ {"id":"wasted_tokens","name":"Too much text sent to the model","help":"It worked, but paid for text it did not need."},
+ {"id":"repeat_loop","name":"The same step ran again and again","help":"A loop, repeated calls or pointless retries."},
+ {"id":"slow","name":"It was too slow","help":"Time is the main complaint, not cost."},
+ {"id":"unsafe_action","name":"It did something it should not have","help":"Acted twice, without permission, or leaked something."},
+ {"id":"handoff","name":"Lost between two agents","help":"One agent did not pass on what the next one needed."},
+ {"id":"tracing_wrong","name":"The tracing or test was wrong","help":"The numbers, spans or scoring misled the author."},
+ {"id":"other","name":"Something else, or can't tell","help":"Also use this when the post is not really an entry."}
+]
