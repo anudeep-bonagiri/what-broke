@@ -12,7 +12,7 @@ import sys
 import time
 from pathlib import Path
 
-from claude_agent_sdk import ClaudeAgentOptions, create_sdk_mcp_server, tool
+from claude_agent_sdk import ClaudeAgentOptions, HookMatcher, create_sdk_mcp_server, tool
 
 sys.path.insert(0, str(Path(__file__).parent))
 import trace as T  # noqa: E402  (our own agent/trace.py)
@@ -84,7 +84,13 @@ async def one(post, version, backwards=False, first=None):
                         error=f"card_rejected_{rejected[-1]}" if problem else None)
         return {"content": [{"type": "text", "text": problem or "Card saved. You are done."}]}
 
+    async def stop_when_saved(data, tool_use_id, context):
+        # Seen in Sentry: after the card was saved, one more model call re-sent the whole post to say "done".
+        return {"continue_": False, "stopReason": "card saved"} if run.card else {}
+
+    hooks = {"PostToolUse": [HookMatcher(matcher="mcp__p__submit_card", hooks=[stop_when_saved])]} if version.endswith("-stop") or version == "v4" else None
     opts = ClaudeAgentOptions(
+        hooks=hooks,
         model=T.MODEL, system_prompt=SYSTEM, tools=[], setting_sources=[], include_partial_messages=True,
         mcp_servers={"p": create_sdk_mcp_server("p", tools=[read_post, submit_card])},
         allowed_tools=["mcp__p__read_post", "mcp__p__submit_card"],
