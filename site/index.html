@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Broke: what went wrong in every Sentry challenge entry</title>
+<meta name="description" content="An agent read every entry in DEV's Sentry Agent Tracing Challenge and noted what broke in each one. Search them all.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>What broke in <span id="n-posts">every</span> traced AI agents</h1>
+  <p id="lede">An agent read every entry in DEV's Sentry challenge and noted the main thing that went wrong. Tap a row to see the posts.</p>
+</header>
+<main>
+  <section id="totals" aria-label="What broke, by kind">
+    <ol id="bars"></ol>
+    <p id="unsure-note"></p>
+  </section>
+  <section id="find">
+    <h2>Find an entry</h2>
+    <label for="q">Title, author or problem</label>
+    <input id="q" type="search" autocomplete="off" placeholder="retry loop">
+    <p id="count" role="status"></p>
+    <button id="clear" type="button" hidden>Show every kind</button>
+    <ul id="cards"></ul>
+    <button id="more" type="button" hidden>Show more</button>
+  </section>
+  <section id="wrong">
+    <h2>How often this page is wrong</h2>
+    <p id="accuracy"></p>
+    <p>The agent reads each post twice, with the list of answers in opposite orders. If the two readings differ, the card says "not sure" and shows both. No person checked the cards one by one.</p>
+  </section>
+  <section id="own-bug">
+    <h2>What broke in the agent that made this</h2>
+    <p>Its first version stopped at 5,000 characters. Most posts are longer, so it often never reached the part that explains the failure. The traces show how much of each post was loaded.</p>
+    <div id="versions">
+      <article><h3>First version</h3><p><b id="v1-share"></b> of the post loaded</p><p id="v1-what"></p></article>
+      <article><h3>Second version</h3><p><b id="v2-share"></b> of the post loaded</p><p id="v2-what"></p></article>
+    </div>
+    <p>Both read <a id="ex-link" target="_blank" rel="noopener noreferrer"></a>.</p>
+    <p id="twist"></p>
+  </section>
+</main>
+<footer>
+  <p>Every card links to its author's post. Wrote one and want your card changed or removed? Leave a comment on the What Broke post on DEV.</p>
+  <p id="read-on"></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

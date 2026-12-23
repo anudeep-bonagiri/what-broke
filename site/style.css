@@ -1,0 +1,1 @@
+:root{color-scheme:light dark}body{font:17px/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem}ol,ul{list-style:none;padding:0}.bar{display:grid;grid-template-columns:1fr 1fr 3ch;gap:.5rem;width:100%;min-height:44px;align-items:center;text-align:left;font:inherit}.fill{height:.8rem;background:currentColor;transform-origin:left;transform:scaleX(var(--w))}
