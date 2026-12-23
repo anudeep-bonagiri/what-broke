@@ -9,5 +9,5 @@
  {"id":"unsafe_action","name":"It did something it should not have","help":"Acted twice, without permission, or leaked something."},
  {"id":"handoff","name":"Lost between two agents","help":"One agent did not pass on what the next one needed."},
  {"id":"tracing_wrong","name":"The tracing or test was wrong","help":"The numbers, spans or scoring misled the author."},
- {"id":"other","name":"Something else, or can't tell","help":"Also use this when the post is not really an entry."}
+ {"id":"other","name":"Something else","help":"Also use this when the post is not really an entry."}
 ]

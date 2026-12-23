@@ -22,7 +22,7 @@ function draw() {
   const hit = D.cards.filter(c => (!kind || (kind === 'unsure' ? !c.sure : c.sure && c.main === kind)) &&
     words.every(w => `${c.title} ${c.author} ${c.what} ${c.quote} ${names[c.main]}`.toLowerCase().includes(w)));
   $('cards').replaceChildren(...hit.slice(0, shown).map(c => card(c, names)));
-  const what = kind === 'unsure' ? ' marked not sure' : kind ? `: ${names[kind].toLowerCase()}` : '';
+  const what = kind === 'unsure' ? ' where the two readings disagreed' : kind ? `: ${names[kind].toLowerCase()}` : '';
   $('count').textContent = hit.length ? `${hit.length} ${hit.length === 1 ? 'entry' : 'entries'}${what}` : 'No entry matches. Try one word from the title.';
   $('more').hidden = hit.length <= shown;
   $('clear').hidden = !kind;
@@ -33,7 +33,7 @@ function pick(k) { kind = kind === k ? null : k; shown = PAGE; draw(); if (kind)
 
 function bars() {
   const rows = [...D.categories].sort((a, b) => (a.id === 'other') - (b.id === 'other') || b.sure - a.sure).map(c => ({ id: c.id, name: c.name, n: c.sure }));
-  rows.push({ id: 'unsure', name: 'Not sure', n: D.not_sure });
+  rows.push({ id: 'unsure', name: 'Its two readings disagreed', n: D.not_sure });
   // Each bar starts where the one above ended, so the rows step across all the posts read. The axis counts posts, not time.
   const all = rows.reduce((s, r) => s + r.n, 0) || 1; let at = 0;
   $('axis-end').textContent = `${all} posts`;
@@ -49,7 +49,7 @@ fetch('cards.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).t
   D = d; const c = d.check, e = d.example;
   $('n-posts').textContent = d.posts;
   bars();
-  $('unsure-note').textContent = `The agent gave the same answer twice for ${d.sure} of ${d.posts} posts. Only those are counted by kind.`;
+  $('unsure-note').textContent = `The agent gave the same answer twice for ${d.sure} of ${d.posts} posts. Only those are counted by kind. Each bar starts where the last one ended, like spans in a trace.`;
   $('accuracy').textContent = `On ${c.posts} test posts we compared it with a stronger model that read each post in full.`;
   $('checks').replaceChildren(...[[c.agree.right, c.agree.n, 'matched when its two readings agreed', ''], [c.not_sure.first_answer_right, c.not_sure.n, 'first answers matched when they differed', 'unsure']].map(([a, n, text, cls]) => {
     const li = el('li'), p = el('p'), track = el('span', 'track'), fill = el('span', cls ? 'fill ' + cls : 'fill');

@@ -1,6 +1,6 @@
 # What Broke
 
-An agent that read every entry in DEV's Sentry Agent Tracing Challenge and noted the main thing that went wrong in each one. The page lets you search the cards and see which failures come up most.
+An agent that read 456 entries in DEV's Sentry Agent Tracing Challenge (every one with readable text on Dec 23, 2026) and noted the main thing that went wrong in each one. The page lets you search the cards and see which failures come up most.
 
 Every agent run is traced in Sentry: one trace per reading, with a span for each model call and each tool call.
 
