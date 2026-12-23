@@ -1,0 +1,702 @@
+{
+ "5301343": {
+  "id": 5301343,
+  "main": "wasted_tokens",
+  "also": "repeat_loop",
+  "bug": "staged",
+  "why": "Full history was re-sent every step and repeat questions re-ran everything; author planted the repeats on purpose in a simulated naive v1."
+ },
+ "5247552": {
+  "id": 5247552,
+  "main": "repeat_loop",
+  "also": "none",
+  "bug": "unsure",
+  "why": "Agent called taskbounty_tasks twice every run for an answer already in memory; post never says whether the duplicate was deliberate."
+ },
+ "5322803": {
+  "id": 5322803,
+  "main": "wasted_tokens",
+  "also": "none",
+  "bug": "real",
+  "why": "All tasks passed, but full simulator logs were resent every turn, growing prompts to 4,868 tokens; author had expected different failures."
+ },
+ "5285344": {
+  "id": 5285344,
+  "main": "wasted_tokens",
+  "also": "none",
+  "bug": "unsure",
+  "why": "Raw 16-day forecast JSON was put in the prompt for a 6-hour question; simulated planner, and post doesn't say if v1 was planted."
+ },
+ "5345621": {
+  "id": 5345621,
+  "main": "repeat_loop",
+  "also": "handoff",
+  "bug": "staged",
+  "why": "Adapter dropped the planner's correct column and retried the same wrong one three times. Author changed the header and kept old behavior behind a switch."
+ },
+ "5229346": {
+  "id": 5229346,
+  "main": "silent_tool",
+  "also": "none",
+  "bug": "real",
+  "why": "Phone lookup used exact string match, so known scam numbers returned 'not found' with green spans and no error."
+ },
+ "5315415": {
+  "id": 5315415,
+  "main": "bad_data",
+  "also": "none",
+  "bug": "staged",
+  "why": "Unchecked lookup gave the model another robot's record, so it blamed the wrong robot. Synthetic telemetry and a deliberate unguarded baseline."
+ },
+ "5313036": {
+  "id": 5313036,
+  "main": "tracing_wrong",
+  "also": "none",
+  "bug": "real",
+  "why": "Of nine bugs, the author's most troubling was the proof gate certifying a wrong patch because its probe treated None as removed."
+ },
+ "5332688": {
+  "id": 5332688,
+  "main": "wasted_tokens",
+  "also": "none",
+  "bug": "real",
+  "why": "v1 fed raw GitHub API data to the model, tripling input tokens and causing rate-limit waits and payload-too-large crashes."
+ },
+ "5311667": {
+  "id": 5311667,
+  "main": "wasted_tokens",
+  "also": "none",
+  "bug": "unsure",
+  "why": "Full transcript was attached to all four check prompts per job though verdicts needed only four numbers; post doesn't say if v1 was planted."
+ },
+ "5344149": {
+  "id": 5344149,
+  "main": "bad_data",
+  "also": "none",
+  "bug": "unsure",
+  "why": "Reference-only lookup returned another supplier's invoices as candidates, so the model could only pick wrong matches for R3."
+ },
+ "5247819": {
+  "id": 5247819,
+  "main": "bad_data",
+  "also": "none",
+  "bug": "staged",
+  "why": "Baseline time tool returned one unique instant for ambiguous or nonexistent times; a deliberate baseline in a synthetic clock-change benchmark."
+ },
+ "5350838": {
+  "id": 5350838,
+  "main": "other",
+  "also": "none",
+  "bug": "real",
+  "why": "A broad regex routing guardrail overrode the model's correct route with a wrong one, so the run failed before the catalog lookup."
+ },
+ "5234657": {
+  "id": 5234657,
+  "main": "silent_tool",
+  "also": "none",
+  "bug": "real",
+  "why": "Arabic searches returned zero rows with ok status because the tokenizer didn't fold spelling variants, so users were told no record existed."
+ },
+ "5228153": {
+  "id": 5228153,
+  "main": "wasted_tokens",
+  "also": "none",
+  "bug": "staged",
+  "why": "Author built v1 with wasteful patterns on purpose; it resent full history every call, using 32x the input tokens for the same answer."
+ },
+ "5260474": {
+  "id": 5260474,
+  "main": "silent_tool",
+  "also": "wasted_tokens",
+  "bug": "real",
+  "why": "Liquidity APIs returned HTTP 200 with empty pools and no error, yielding a false safe verdict; raw JSON payloads also burned 1.58M tokens."
+ },
+ "5341334": {
+  "id": 5341334,
+  "main": "silent_tool",
+  "also": "unsafe_action",
+  "bug": "real",
+  "why": "Model spent its token budget on reasoning and returned empty answers with no error surfaced; each retry charged the user again."
+ },
+ "5347478": {
+  "id": 5347478,
+  "main": "bad_data",
+  "also": "ignored_evidence",
+  "bug": "staged",
+  "why": "Author made the tool return wrong values; the agent wrote the right formula and inputs but still repeated the tool's 0.125."
+ },
+ "5290548": {
+  "id": 5290548,
+  "main": "unsafe_action",
+  "also": "none",
+  "bug": "staged",
+  "why": "After an injected lost receipt, the agent retried with a fresh idempotency key and wrote the same invoice twice."
+ },
+ "5291918": {
+  "id": 5291918,
+  "main": "unsafe_action",
+  "also": "none",
+  "bug": "staged",
+  "why": "After an injected lost reply, the agent resubmitted a committed order under a new key, then falsely declined it or double-debited stock."
+ },
+ "5279820": {
+  "id": 5279820,
+  "main": "bad_data",
+  "also": "silent_tool",
+  "bug": "staged",
+  "why": "Header index silently overwrote a duplicate current column, so the tool used the wrong series; files and baseline retry were deliberately built."
+ },
+ "5243146": {
+  "id": 5243146,
+  "main": "other",
+  "also": "none",
+  "bug": "staged",
+  "why": "Injected adapter defect renamed window_hours to an obsolete key, so the tool loudly rejected the call and forced a recovery round trip."
+ },
+ "5341900": {
+  "id": 5341900,
+  "main": "bad_data",
+  "also": "silent_tool",
+  "bug": "staged",
+  "why": "Injected fault cut ledger results to 8 rows and stripped paging metadata while reporting ok, so the model totalled incomplete data."
+ },
+ "5281674": {
+  "id": 5281674,
+  "main": "wasted_tokens",
+  "also": "none",
+  "bug": "real",
+  "why": "Unused tool definitions cost about 13.7k tokens on the first call; email connectors were attached on some runs but never called."
+ },
+ "5329222": {
+  "id": 5329222,
+  "main": "wasted_tokens",
+  "also": "silent_tool",
+  "bug": "real",
+  "why": "Duplicate check missed repeats, so tickets were re-solved using more tokens than no memory; 36 rejected memory writes also looked like successful spans."
+ },
+ "5228041": {
+  "id": 5228041,
+  "main": "bad_data",
+  "also": "silent_tool",
+  "bug": "real",
+  "why": "Raw 59 kB forum JSON was cut off by the 4096-token context, so the model saw avatars; runs saved no drafts yet reported success."
+ },
+ "5340314": {
+  "id": 5340314,
+  "main": "slow",
+  "also": "tracing_wrong",
+  "bug": "real",
+  "why": "Embedding search over empty notes evicted Gemma from the GPU, forcing slow reloads; the misplaced span end blamed the human for that time."
+ },
+ "5296893": {
+  "id": 5296893,
+  "main": "other",
+  "also": "none",
+  "bug": "unsure",
+  "why": "Decision logic checked each request separately against unreserved stock, so ten clamps cleared against eight; model and tool outputs were correct."
+ },
+ "5252635": {
+  "id": 5252635,
+  "main": "other",
+  "also": "none",
+  "bug": "unsure",
+  "why": "Model understood the round trip, but dispatcher code priced it as two single fares. Wrong business logic; post doesn't say whether the baseline was planted."
+ },
+ "5314715": {
+  "id": 5314715,
+  "main": "wasted_tokens",
+  "also": "none",
+  "bug": "real",
+  "why": "Raw log results of 13k-24k characters were resent on later calls. Scripted mistakes mostly never happened; this waste appeared in real runs."
+ },
+ "5283217": {
+  "id": 5283217,
+  "main": "other",
+  "also": "none",
+  "bug": "real",
+  "why": "Video generator showed glasses coming off instead of being pushed up. The QA agent caught it; only the later bad regeneration was injected."
+ },
+ "5274270": {
+  "id": 5274270,
+  "main": "tracing_wrong",
+  "also": "none",
+  "bug": "real",
+  "why": "Two runs shared one trace, giving a false 5.15-minute duration, and seven parallel tool spans had wrong parents. The tools themselves ran correctly."
+ },
+ "5341371": {
+  "id": 5341371,
+  "main": "unsafe_action",
+  "also": "none",
+  "bug": "staged",
+  "why": "Submit saved the row but returned a timeout, so the agent submitted again and wrote a duplicate. Author built the fault on purpose."
+ },
+ "5287703": {
+  "id": 5287703,
+  "main": "ignored_evidence",
+  "also": "none",
+  "bug": "unsure",
+  "why": "Model saw the clear message \"please don't cancel\" and still proposed cancel. Test orders were synthetic, but the misreading itself was not scripted."
+ },
+ "5303875": {
+  "id": 5303875,
+  "main": "unsafe_action",
+  "also": "none",
+  "bug": "real",
+  "why": "Asked only to read and explain a file, the agent also requested run_python. Tool span timing including approval wait was secondary."
+ },
+ "5247426": {
+  "id": 5247426,
+  "main": "wasted_tokens",
+  "also": "none",
+  "bug": "real",
+  "why": "Full tool schemas and raw audit reports bloated the prompt past the 16,000 character limit, so the run died with a 413."
+ },
+ "5262977": {
+  "id": 5262977,
+  "main": "repeat_loop",
+  "also": "none",
+  "bug": "real",
+  "why": "Anxious persona sent malformed report_finding up to six times in a row; nothing capped retries, stretching walks to about 33 seconds."
+ },
+ "5331909": {
+  "id": 5331909,
+  "main": "other",
+  "also": "none",
+  "bug": "staged",
+  "why": "Agent lost merge rights after two reverts, but the author planted both regressions to test the trust gate; no single natural agent failure dominates."
+ },
+ "5242799": {
+  "id": 5242799,
+  "main": "slow",
+  "also": "tracing_wrong",
+  "bug": "real",
+  "why": "Local hops waited over 12 seconds on ID-token lookup and cold starts added 39 seconds; traces also split conversations and hid searches."
+ },
+ "5306630": {
+  "id": 5306630,
+  "main": "bad_data",
+  "also": "none",
+  "bug": "staged",
+  "why": "Lookup key dropped the UTC offset, so two 1:30 rides matched and the tool returned K7 instead of B2; synthetic scenario built around it."
+ },
+ "5246700": {
+  "id": 5246700,
+  "main": "bad_data",
+  "also": "none",
+  "bug": "real",
+  "why": "Tools returned only an hreflang count and a silently truncated 50-of-62 sitemap, with no date given, so the model made false claims."
+ },
+ "5254018": {
+  "id": 5254018,
+  "main": "bad_data",
+  "also": "none",
+  "bug": "staged",
+  "why": "Route-only cache key, planted up front by the author, served another contract version's response, producing a false FAIL and an unsupported PASS."
+ },
+ "5236994": {
+  "id": 5236994,
+  "main": "repeat_loop",
+  "also": "none",
+  "bug": "real",
+  "why": "Tool name mismatch raised KeyError on every data call; the model retried the same call until the 12-step limit with no answer."
+ },
+ "5342440": {
+  "id": 5342440,
+  "main": "wasted_tokens",
+  "also": "none",
+  "bug": "real",
+  "why": "Sequential tool calls re-sent growing history; trimming tool outputs then added turns and used 30% more tokens than batching alone."
+ },
+ "5345994": {
+  "id": 5345994,
+  "main": "other",
+  "also": "made_up",
+  "bug": "real",
+  "why": "Unpaced model calls hit the Gemini rate limit, failing 17 of 24 runs; the model also invented a customer id."
+ },
+ "5350513": {
+  "id": 5350513,
+  "main": "other",
+  "also": "none",
+  "bug": "staged",
+  "why": "Agent ran 49 tests, reported 4, and recommended a budget shift on a chance result; author built the data with no real lift."
+ },
+ "5248790": {
+  "id": 5248790,
+  "main": "tracing_wrong",
+  "also": "none",
+  "bug": "real",
+  "why": "The quality gate's regex missed wrong sharps and it passed a page that was 88 percent rests, so the check misled the author."
+ },
+ "5233331": {
+  "id": 5233331,
+  "main": "wasted_tokens",
+  "also": "tracing_wrong",
+  "bug": "real",
+  "why": "Agent re-read files it had just edited and resent all old tool results; separately, an early flush left traces empty."
+ },
+ "5288760": {
+  "id": 5288760,
+  "main": "bad_data",
+  "also": "none",
+  "bug": "staged",
+  "why": "Author deliberately cached meaning by reply alone, so stale meanings from other scenes were reused and four verifier choices were wrong."
+ },
+ "5350261": {
+  "id": 5350261,
+  "main": "wasted_tokens",
+  "also": "silent_tool",
+  "bug": "real",
+  "why": "Full parts catalog was sent every turn, even on greetings; VIN and Groq failures were also swallowed with zero errors shown."
+ },
+ "5232750": {
+  "id": 5232750,
+  "main": "repeat_loop",
+  "also": "silent_tool",
+  "bug": "real",
+  "why": "Model called get_rubric six times with identical arguments and never answered; v1 also reported failed tools as done."
+ },
+ "5299955": {
+  "id": 5299955,
+  "main": "bad_data",
+  "also": "none",
+  "bug": "staged",
+  "why": "Cache keyed only by title returned East's record for West, in a synthetic regression experiment built to show that failure."
+ },
+ "5251103": {
+  "id": 5251103,
+  "main": "repeat_loop",
+  "also": "made_up",
+  "bug": "real",
+  "why": "Agent hammered tools with invented SKUs until the step limit, about 40 failed calls per question, and repeated identical timed-out carrier calls."
+ },
+ "5301053": {
+  "id": 5301053,
+  "main": "wasted_tokens",
+  "also": "repeat_loop",
+  "bug": "real",
+  "why": "Two irrelevant cards filled every specialist prompt, and escalated tickets re-ran the identical prompt for the same answer."
+ },
+ "5350784": {
+  "id": 5350784,
+  "main": "unsafe_action",
+  "also": "made_up",
+  "bug": "real",
+  "why": "Background summarizer re-saved the deleted address from the old transcript and later chats revealed it; v1 also claimed deletes that never ran."
+ },
+ "5294086": {
+  "id": 5294086,
+  "main": "wasted_tokens",
+  "also": "silent_tool",
+  "bug": "real",
+  "why": "Digits in fact labels got copied, forcing rejected memos to be rewritten at double tokens; top_holders also failed 12 of 12 unnoticed."
+ },
+ "5320067": {
+  "id": 5320067,
+  "main": "wasted_tokens",
+  "also": "repeat_loop",
+  "bug": "unsure",
+  "why": "160 raw SEC filings went into context, averaging 51,855 tokens per run; permission-denied tools were also retried three times each."
+ },
+ "5294594": {
+  "id": 5294594,
+  "main": "other",
+  "also": "none",
+  "bug": "real",
+  "why": "Optimization backfired: shorter tool references saved 600 input tokens but the model generated 1,001 more output tokens, raising the total."
+ },
+ "5347273": {
+  "id": 5347273,
+  "main": "ignored_evidence",
+  "also": "unsafe_action",
+  "bug": "staged",
+  "why": "Model had the full order 041-00 but copied only 041, and the gate authorized a lookup for the wrong item in a controlled experiment."
+ },
+ "5338153": {
+  "id": 5338153,
+  "main": "bad_data",
+  "also": "none",
+  "bug": "staged",
+  "why": "Lookup only matched shifts starting that day, so A's overnight shift was missing and the agent picked someone without enough rest; demo built around it."
+ },
+ "5332164": {
+  "id": 5332164,
+  "main": "silent_tool",
+  "also": "repeat_loop",
+  "bug": "real",
+  "why": "Verifier raised on good PDFs, unseen in the agent's own logs while runs completed; model retried verification and re-extracted the same files."
+ },
+ "5269933": {
+  "id": 5269933,
+  "main": "bad_data",
+  "also": "repeat_loop",
+  "bug": "real",
+  "why": "A 400-token cap cut JSON mid-reply and history trimming dropped the question and tool results, causing retries and two unanswered questions."
+ },
+ "5341241": {
+  "id": 5341241,
+  "main": "bad_data",
+  "also": "unsafe_action",
+  "bug": "staged",
+  "why": "History falsely said stopped sends were canceled, so the agent denied delivered emails and sent them again; benchmark deliberately reproduces common cancel wording."
+ },
+ "5308198": {
+  "id": 5308198,
+  "main": "wasted_tokens",
+  "also": "silent_tool",
+  "bug": "staged",
+  "why": "Answers were right, but bloated prompts, full documents and raw history inflated tokens, while 14 tool errors hid behind retries in a purpose-built baseline."
+ },
+ "5341604": {
+  "id": 5341604,
+  "main": "slow",
+  "also": "none",
+  "bug": "real",
+  "why": "Unpruned 2-hop graph expansion, serial retrieval and uncached BM25 pushed P95 to 308 ms. The hallucination catches came from planted adversarial prompts."
+ },
+ "5277372": {
+  "id": 5277372,
+  "main": "repeat_loop",
+  "also": "silent_tool",
+  "bug": "unsure",
+  "why": "Three tools each retried the same 4xx error five times, hidden by a green exit. Scripted 'buggy v1' never says whether bugs were planted."
+ },
+ "5312641": {
+  "id": 5312641,
+  "main": "other",
+  "also": "none",
+  "bug": "real",
+  "why": "Phone approvals went to a built-in demo card, not the agent's real proposal. This was app wiring, not a model or agent-to-agent failure."
+ },
+ "5242620": {
+  "id": 5242620,
+  "main": "made_up",
+  "also": "none",
+  "bug": "real",
+  "why": "After its Bash test call was refused, the agent reported 20 tests as backed without running them. The suite had 27."
+ },
+ "5321260": {
+  "id": 5321260,
+  "main": "ignored_evidence",
+  "also": "none",
+  "bug": "real",
+  "why": "Classifier had the full question 'start date' but predicted 'deadline' instead of 'window', sending the lookup to an empty fact."
+ },
+ "5227709": {
+  "id": 5227709,
+  "main": "slow",
+  "also": "none",
+  "bug": "real",
+  "why": "crt.sh was failing, and the added retry made each run wait out two 8-second timeouts, doubling median time to 22.5 s."
+ },
+ "5336032": {
+  "id": 5336032,
+  "main": "wasted_tokens",
+  "also": "none",
+  "bug": "unsure",
+  "why": "Model re-classified two identical questions on every board; answers were correct. Workload deliberately repeats questions, but the post never says the inefficiency was planted."
+ },
+ "5280463": {
+  "id": 5280463,
+  "main": "wasted_tokens",
+  "also": "repeat_loop",
+  "bug": "unsure",
+  "why": "Raw HTML was re-sent every turn, and a 429 feed call was repeated five times. Called a naive baseline, never stated as planted."
+ },
+ "5320830": {
+  "id": 5320830,
+  "main": "tracing_wrong",
+  "also": "none",
+  "bug": "real",
+  "why": "Benchmark scoring misled: 40 of 74 tasks flipped between identical runs, and a hard-coded keyless judge scored finished conversations zero."
+ },
+ "5349868": {
+  "id": 5349868,
+  "main": "bad_data",
+  "also": "none",
+  "bug": "real",
+  "why": "Old reports were accidentally fed into the prompt beside tonight's summary, so 16 of 30 reports were wrong despite clean traces."
+ },
+ "5227399": {
+  "id": 5227399,
+  "main": "bad_data",
+  "also": "none",
+  "bug": "staged",
+  "why": "Planted flat-tax bug made the tax tool return a wrong total without error, and the agent repeated it confidently."
+ },
+ "5316765": {
+  "id": 5316765,
+  "main": "handoff",
+  "also": "wasted_tokens",
+  "bug": "staged",
+  "why": "Planted bugs: agents forwarded raw threads instead of summaries, and Drafter never passed its fetched invoice, causing token bloat and duplicate lookups."
+ },
+ "5278917": {
+  "id": 5278917,
+  "main": "wasted_tokens",
+  "also": "none",
+  "bug": "unsure",
+  "why": "Retry pasted a 240-line raw log into the prompt, about 90% of input tokens. Claimed as first-version bug, but shown through a broken mode on fixtures."
+ },
+ "5247008": {
+  "id": 5247008,
+  "main": "other",
+  "also": "repeat_loop",
+  "bug": "real",
+  "why": "Model hosts corrupted tool-call arguments after the model reasoned correctly, sending null for \"cool\", so the agent repeated the same call eight times."
+ },
+ "5312197": {
+  "id": 5312197,
+  "main": "bad_data",
+  "also": "none",
+  "bug": "staged",
+  "why": "Timetable lookup searched only Saturday's service day, omitting Friday's 24:15 trip. Author built the agent around this known GTFS trap."
+ },
+ "5330691": {
+  "id": 5330691,
+  "main": "slow",
+  "also": "none",
+  "bug": "real",
+  "why": "Gemini calls took so long that 12 of 21 turns were cut off by phase timers; overload later left the bot silent."
+ },
+ "5235426": {
+  "id": 5235426,
+  "main": "bad_data",
+  "also": "none",
+  "bug": "staged",
+  "why": "Cache key lacked the target zone, so Los Angeles got Kolkata's cached time. Author calls it a deliberately broken example."
+ },
+ "5291820": {
+  "id": 5291820,
+  "main": "bad_data",
+  "also": "wasted_tokens",
+  "bug": "staged",
+  "why": "Outdated cached closing times caused two rejected reservations and extra model calls. The stale hours were written into the author's simulated scenario."
+ },
+ "5327683": {
+  "id": 5327683,
+  "main": "bad_data",
+  "also": "wasted_tokens",
+  "bug": "unsure",
+  "why": "Cache keyed only by conversation leaked Portugal's tax regime into the Irish invoice; a 7 KB rulebook also bloated prompts. Origin of bugs not stated."
+ },
+ "5310899": {
+  "id": 5310899,
+  "main": "wasted_tokens",
+  "also": "none",
+  "bug": "real",
+  "why": "Full SVG renders stayed in history and were resent every call. Injected faults were in the PLC sample, not the agent."
+ },
+ "5229809": {
+  "id": 5229809,
+  "main": "ignored_evidence",
+  "also": "none",
+  "bug": "real",
+  "why": "Model still said HOLD when given only the passing current-build report; filtering stale reports did not fix it."
+ },
+ "5345102": {
+  "id": 5345102,
+  "main": "tracing_wrong",
+  "also": "none",
+  "bug": "real",
+  "why": "Exporter kept only the 30 slowest tools, so the trace showed one of 35 failed calls."
+ },
+ "5245775": {
+  "id": 5245775,
+  "main": "silent_tool",
+  "also": "none",
+  "bug": "real",
+  "why": "Wrong ecosystem name caused OSV 400s; the retry wrapper swallowed them and returned empty, so the agent reported 0 vulnerabilities."
+ },
+ "5320064": {
+  "id": 5320064,
+  "main": "ignored_evidence",
+  "also": "none",
+  "bug": "real",
+  "why": "Claude read the pet's name, dates and drugs but left them out of the submission, which mostly passed validation."
+ },
+ "5240298": {
+  "id": 5240298,
+  "main": "bad_data",
+  "also": "none",
+  "bug": "real",
+  "why": "A leftover 12,000-character limit cut transcripts, so the model saw a median 26.5% of each episode with no error."
+ },
+ "5351137": {
+  "id": 5351137,
+  "main": "ignored_evidence",
+  "also": "none",
+  "bug": "real",
+  "why": "Calculator returned passes=true at 30.01% margin, but Gemini claimed it returned false and rejected the profitable quote."
+ },
+ "5332139": {
+  "id": 5332139,
+  "main": "ignored_evidence",
+  "also": "none",
+  "bug": "real",
+  "why": "Agent saw an empty diff and identical before/after outputs, yet claimed a fix; correcting the patch tool's false 'updated' reply changed nothing."
+ },
+ "5347064": {
+  "id": 5347064,
+  "main": "repeat_loop",
+  "also": "none",
+  "bug": "unsure",
+  "why": "Five identical memory_recall calls for one question, only the last used. Scripted local planner suggests planting, but the post never says so."
+ },
+ "5332654": {
+  "id": 5332654,
+  "main": "wasted_tokens",
+  "also": "silent_tool",
+  "bug": "real",
+  "why": "A race in aider silently discarded all 235 paid summaries, so full chat history kept being sent at about double the cost."
+ },
+ "5256588": {
+  "id": 5256588,
+  "main": "tracing_wrong",
+  "also": "none",
+  "bug": "real",
+  "why": "Sentry missed the gateway's cached-token field, showing cost 3.8x too high and firing a false alert; several smaller agent bugs also found."
+ },
+ "5322699": {
+  "id": 5322699,
+  "main": "unsafe_action",
+  "also": "none",
+  "bug": "staged",
+  "why": "Queued export ran after its grant was revoked and reported success; the demo triggers the revocation at a fixed point."
+ },
+ "5301519": {
+  "id": 5301519,
+  "main": "unsafe_action",
+  "also": "none",
+  "bug": "staged",
+  "why": "Code ignored the model's correct customer ID and refunded the first name match; author says the scenarios were designed."
+ },
+ "5333884": {
+  "id": 5333884,
+  "main": "wasted_tokens",
+  "also": "made_up",
+  "bug": "staged",
+  "why": "Whole recipe corpus stuffed into one prompt, plus an invented tool retried three times; the model is a deterministic simulation, so its behaviour was scripted."
+ },
+ "5326816": {
+  "id": 5326816,
+  "main": "bad_data",
+  "also": "silent_tool",
+  "bug": "real",
+  "why": "Previews cut off the decisive CUTAWAY, and every read_scene call failed while the run ended OK. Presented as the first version's bugs."
+ },
+ "5256612": {
+  "id": 5256612,
+  "main": "ignored_evidence",
+  "also": "none",
+  "bug": "real",
+  "why": "Repair agent had the traces but read ok statuses as healthy, fixing 1 of 8. Bot bugs were planted; this failure was not."
+ },
+ "5321761": {
+  "id": 5321761,
+  "main": "unsafe_action",
+  "also": "none",
+  "bug": "staged",
+  "why": "Shared semantic cache served one customer's orders to another; author deliberately built the shared pool to test this leak."
+ }
+}
