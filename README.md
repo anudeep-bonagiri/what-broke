@@ -70,7 +70,7 @@ The scored runs and the full batch ran on sentry-sdk 3.2.0b1. The pinned version
 
 ## The page
 
-`site/scene.js` draws all the posts in 3D with plain WebGL2: one draw call, no library. `site/app.js` works out where each page goes. `tools/deploy.sh` puts it online.
+`site/scene.js` draws all the posts in 3D with plain WebGL2: one draw call, no library. `site/app.js` works out where each page goes. Every push to `master` puts it online (`vercel.json`, `tools/build.mjs`).
 
 ## Your card
 
