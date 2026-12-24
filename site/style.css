@@ -55,6 +55,8 @@ h1{font-size:clamp(2rem,1.2rem + 3.6vw,3.9rem);letter-spacing:-.03em}
 .kid>button{display:block;width:100%;min-height:2.75rem;padding:.5rem 0}
 .kid .t{display:block;line-height:1.25;overflow-wrap:anywhere}
 .kid .by{display:block;margin-top:.1rem;font-size:.875rem;color:var(--soft);line-height:1.3}
+.did{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:.3rem;max-width:46rem;font-size:.9375rem;line-height:1.4;color:#c6d3dc;overflow-wrap:anywhere}
+.kid>[aria-expanded=true] .did{display:none}
 .kid>[aria-expanded=true] .t{color:var(--accent)}
 .kid:has(.detail){padding-bottom:.8rem}
 .detail{margin:.1rem 0 0;padding:.9rem 1rem 1rem;background:var(--ink-2);border-radius:6px;overflow-wrap:anywhere}

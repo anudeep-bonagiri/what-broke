@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null)); return e; };
 const day = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 const pct = x => Math.round(x * 100) + '%';
-const STEP = 6, PEEK = 3;
+const STEP = 6, PEEK = innerWidth < 832 ? 1 : 2;
 let D, names, rows, open = null, card = null, shown = STEP;
 
 const at = (cls, x, w) => { const s = el('span', cls); s.style.setProperty('--x', x); s.style.setProperty('--w', w); return s; };
@@ -20,7 +20,7 @@ function detail(c) {
 function kid(c) {
   const li = el('li', 'kid'), b = el('button', '');
   b.type = 'button'; b.dataset.card = c.id; b.setAttribute('aria-expanded', card === c.id);
-  b.append(el('span', 't', c.title), el('span', 'by', `${c.author}, ${day(c.date)}`));
+  b.append(el('span', 't', c.title), el('span', 'by', `${c.author}, ${day(c.date)}`), el('span', 'did', c.what));
   li.append(b); if (card === c.id) li.append(detail(c)); return li;
 }
 
@@ -37,7 +37,7 @@ function draw() {
     r.li.querySelectorAll('.kids,.more').forEach(e => e.remove());
     if (!isOpen) continue;
     r.li.append(el('ul', 'kids', ...hit.slice(0, shown).map(kid)));
-    if (hit.length > shown) { const m = el('button', 'more', `Show ${Math.min(20, hit.length - shown)} more`); m.type = 'button'; m.dataset.more = 1; r.li.append(m); }
+    if (hit.length > shown) { const m = el('button', 'more', `Show ${Math.min(20, hit.length - shown)} more of ${hit.length}`); m.type = 'button'; m.dataset.more = 1; r.li.append(m); }
   }
   $('count').textContent = !w.length ? 'Open a row to see its posts, or a post to see what broke.' : total ? `${total} ${total === 1 ? 'post matches' : 'posts match'}, lit up below.` : 'No post matches. Try one word from the title.';
 }
