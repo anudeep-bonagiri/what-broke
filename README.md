@@ -2,7 +2,7 @@
 
 **I went through every submission to this hackathon. Well, my agent did.**
 
-[See it live](https://anudeepb.tech/hackathon/sentry-devto)
+[See it live](https://anudeepb.tech/hackathon/sentry-devto) or [read the write-up](https://dev.to/anudeep_bonagiri/i-went-through-every-submission-to-this-hackathon-heres-what-broke-4hof)
 
 ![Every submission drawn as a page, sorting into rows by what broke](docs/img/clip.gif)
 

@@ -51,7 +51,7 @@ if __name__ == "__main__":
     have = {p["id"]: p for p in json.loads(F.read_text())} if F.exists() else {}
     live, left_out = tagged(), []
     for a in live.values():
-        if a["id"] in have or (a.get("organization") or {}).get("username") == "devteam":
+        if a["id"] in have or a["user"]["username"] == "anudeep_bonagiri" or (a.get("organization") or {}).get("username") == "devteam":
             continue
         body = re.sub(r"<!--.*?-->", "", get(f"{API}/{a['id']}").get("body_markdown") or "", flags=re.S)
         p = dict(id=a["id"], title=a["title"], url=a["url"], r=a["public_reactions_count"], c=a["comments_count"], date=a["published_at"][:10], user=a["user"]["username"], body=body)
