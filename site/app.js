@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const day = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 const pct = x => Math.round(x * 100) + '%';
-const PAGE = 20;
+const PAGE = 8;
 let D, kind = null, shown = PAGE;
 
 function card(c, names) {

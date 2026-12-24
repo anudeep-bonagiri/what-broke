@@ -105,7 +105,7 @@ async def one(post, version, backwards=False, first=None):
     return {"id": post["id"], "url": post["url"], "title": post["title"], "version": version, "card": run.card, "chars": len(body),
             "share_loaded": run.loaded_at_submit, "rejected": rejected, "model_calls": len(run.calls), "tool_calls": run.tool_count,
             "input": sum(c["input"] for c in run.calls), "output": sum(c["out_stream"] or 0 for c in run.calls), "secs": r["secs"],
-            "usd": getattr(res, "total_cost_usd", None), "trace": run.trace_id, "conversation": run.conv, "failure": r["failure"]}
+            "usd": getattr(res, "total_cost_usd", None), "usd_sent": sum(c["usd"] for c in run.calls), "trace": run.trace_id, "conversation": run.conv, "failure": r["failure"]}
 
 
 async def twice(post, version):

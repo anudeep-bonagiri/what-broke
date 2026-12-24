@@ -73,6 +73,23 @@ def total_input(u):
     return (u.get("input_tokens") or 0) + (u.get("cache_creation_input_tokens") or 0) + (u.get("cache_read_input_tokens") or 0)
 
 
+# Published prices per million tokens (platform.claude.com, Dec 23, 2026): prompts up to 100,000 tokens, then above.
+# Sentry's own estimate used the half-price batch rates for these runs, so each model call carries its real cost.
+PRICES = {"claude-haiku-5-5": [dict(new=.10, write_5m=.125, write_1h=.20, read=.01, out=.50), dict(new=.50, write_5m=.625, write_1h=1.0, read=.05, out=2.50)]}
+
+
+def cost(u, out):
+    p = PRICES[MODEL][total_input(u) > 100_000]
+    write = u.get("cache_creation_input_tokens") or 0
+    hour = (u.get("cache_creation") or {}).get("ephemeral_1h_input_tokens") or 0
+    read = (u.get("cache_read_input_tokens") or 0) * p["read"] / 1e6
+    made = ((write - hour) * p["write_5m"] + hour * p["write_1h"]) / 1e6
+    inp = (u.get("input_tokens") or 0) * p["new"] / 1e6 + read + made
+    o = out * p["out"] / 1e6
+    return {"gen_ai.cost.total_tokens": inp + o, "gen_ai.cost.input_tokens": inp, "gen_ai.cost.output_tokens": o,
+            "gen_ai.cost.cache_read.input_tokens": read, "gen_ai.cost.cache_creation.input_tokens": made}
+
+
 class Run:
     """Collects what the Agent SDK reports and turns it into Sentry spans."""
 
@@ -136,13 +153,14 @@ class Run:
             "gen_ai.usage.cache_creation.input_tokens": u.get("cache_creation_input_tokens") or 0,
             "gen_ai.usage.output_tokens": out,
             "gen_ai.usage.total_tokens": total_input(u) + out,
+            **cost(u, out),
             **self.post_attrs(),
         })
         if c.get("first_chunk"):
             span.set_attribute("gen_ai.response.streaming", True)
             span.set_attribute("gen_ai.response.time_to_first_chunk", round(max(0.0, c["first_chunk"] - c["start"]), 3))
         span.end(end_timestamp=end)
-        self.calls.append(dict(n=len(self.calls) + 1, input=total_input(u), out_message=u.get("output_tokens") or 0,
+        self.calls.append(dict(n=len(self.calls) + 1, usd=cost(u, out)["gen_ai.cost.total_tokens"], input=total_input(u), out_message=u.get("output_tokens") or 0,
                                out_stream=out_stream, secs=round(end - c["start"], 2)))
         for t in self.tools:
             s = sentry_sdk.start_span(
