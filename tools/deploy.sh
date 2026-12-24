@@ -1,4 +1,5 @@
 #!/bin/sh
+# Keep the Vercel project disconnected from GitHub: a push would deploy the raw repo, which has no page at this path.
 # Copies site/ to the path it is served from and deploys it. anudeepb.tech forwards /hackathon/sentry-devto here.
 set -e
 cd "$(dirname "$0")/.."
