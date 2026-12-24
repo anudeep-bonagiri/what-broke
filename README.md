@@ -1,5 +1,7 @@
 # What Broke
 
+![A bar for each kind of failure](docs/img/page.png)
+
 An agent that read 456 entries in DEV's Sentry Agent Tracing Challenge (every one with readable text on Dec 23, 2026) and noted the main thing that went wrong in each one. The page lets you search the cards and see which failures come up most.
 
 Every agent run is traced in Sentry: one trace per reading, with a span for each model call and each tool call.
@@ -7,19 +9,19 @@ Every agent run is traced in Sentry: one trace per reading, with a span for each
 ## How it works
 
 1. `read_post` gives the model one page of the post, 5,000 characters at a time.
-2. `submit_card` takes the answer. It refuses a card if a page is unread, or if the quote is not in the post word for word.
+2. `submit_card` takes the answer. It refuses a card if a page is unread, or, up to two times, if the quote is not in the post word for word.
 3. Each post is read twice, with the list of answers in opposite orders. If the two readings differ, the card says "not sure".
 
 ## Where Sentry is used
 
 | What | File |
 |---|---|
-| Agent, model and tool spans, made by hand because Sentry has no Agent SDK integration | `agent/trace.py`, class `Run` |
-| How much of the post was loaded when the card was submitted (`post.share_loaded`) | `agent/trace.py`, `post_attrs` |
-| Both readings of a post in one conversation (`gen_ai.conversation.id`) | `agent/read.py`, `twice` |
-| Rejected cards as failed tool calls | `agent/read.py`, `submit_card` |
+| Agent, model and tool spans, made by hand because Sentry has no Agent SDK integration | [`agent/trace.py`](agent/trace.py), class `Run` |
+| How much of the post was loaded when the card was submitted (`post.share_loaded`) | [`agent/trace.py`](agent/trace.py), `post_attrs` |
+| Both readings of a post in one conversation (`gen_ai.conversation.id`) | [`agent/read.py`](agent/read.py), `twice` |
+| Rejected cards as failed tool calls | [`agent/read.py`](agent/read.py), `submit_card` |
 
-Post text goes to the model only. Sentry gets sizes, page numbers and the finished card.
+The full post goes to the model only. Sentry gets sizes, page numbers and the card with its one short quote.
 
 ## How good is it
 
@@ -33,15 +35,22 @@ Checked on 58 posts that no version was tuned on, against a stronger model that 
 
 Reading the whole post did not make the answers measurably better. v2 corrected 9 and broke 7. What helped was knowing when to doubt it: when the two v4 readings agree, 28 of 40 match. When they differ, 6 of 18 do.
 
-`research/score.py` prints these. The rule that picks the test posts is in `data/label_sample.json`.
+`research/score.py` prints these when you have the posts. The rule that picks the test posts is in `data/label_sample.json`.
 
 ## Run it
+
+To open the page: `python3 -m http.server -d site 3111`, then go to http://localhost:3111. No key needed.
+
+To run the tests: `.venv/bin/python -m unittest discover tests`. No key needed.
+
+To run the agent, score it or rebuild the page you also need the posts, which are not in this repo (see below).
 
 You need Python 3.12, a Claude login for the Agent SDK, and a Sentry DSN in `.env.local` (see `.env.example`).
 
 ```
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
+cp .env.example .env.local   # then add your DSN
 set -a; . ./.env.local; set +a
 .venv/bin/python agent/read.py v4 all
 python3 site/build.py
@@ -53,4 +62,4 @@ The scored runs and the full batch ran on sentry-sdk 3.2.0b1. The pinned version
 
 ## Your card
 
-If you wrote one of these posts and want your card changed or removed, leave a comment on the What Broke post on DEV. Removed ids go in `data/removed.json`.
+If you wrote one of these posts and want your card changed or removed, leave a comment on the What Broke post on DEV. Removed ids go in `data/removed.json`. Two posts are there because their authors took them down, so the page shows 454.

@@ -1,4 +1,5 @@
 """Reference labels from two stronger models that read the full posts and never see the agent's cards. Model labels, not human ones.
+Uses helpers from a private tool, so it runs only on the author's machine. Its output is in data/reference_*.json.
 Run with the hack pipeline's Python: reference.py <model> <name>"""
 import json, os, sys
 sys.path.insert(0, os.path.expanduser("~/dev/hackathon-pipeline"))

@@ -1,7 +1,7 @@
 """Sentry spans for one agent run, made by hand: Sentry has no integration for the Agent SDK.
 
 One trace per post: invoke_agent, then one chat span per model call and one execute_tool span per tool call.
-Post text goes to the model only. Sentry gets sizes, page numbers and the finished card.
+The full post goes to the model only. Sentry gets sizes, page numbers and the card with its one short quote.
 """
 import json
 import os
@@ -29,7 +29,7 @@ dsn = os.environ.get("SENTRY_DSN", "").strip()
 _u = urlparse(dsn)
 PROJECT_ID = _u.path.strip("/")
 if _u.scheme != "https" or not _u.username or not PROJECT_ID.isdigit():
-    die("SENTRY_DSN is missing or is not a DSN. Run `hack secret env`, then load .env.local.")
+    die("SENTRY_DSN is missing or is not a DSN. Put it in .env.local and load that file.")
 
 
 class RecordingTransport(HttpTransport):
