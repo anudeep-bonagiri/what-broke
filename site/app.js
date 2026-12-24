@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null)); return e; };
 const day = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 const pct = x => Math.round(x * 100) + '%';
-const STEP = 6;
+const STEP = 6, PEEK = 3;
 let D, names, rows, open = null, card = null, shown = STEP;
 
 const at = (cls, x, w) => { const s = el('span', cls); s.style.setProperty('--x', x); s.style.setProperty('--w', w); return s; };
@@ -18,10 +18,9 @@ function detail(c) {
 }
 
 function kid(c) {
-  const li = el('li', 'kid'), b = el('button', ''), track = el('span', 'track', at('tick', c.at / D.posts, 1 / D.posts));
-  track.setAttribute('aria-hidden', 'true');
+  const li = el('li', 'kid'), b = el('button', '');
   b.type = 'button'; b.dataset.card = c.id; b.setAttribute('aria-expanded', card === c.id);
-  b.append(el('span', 't', c.title), el('span', 'by', `${c.author}, ${day(c.date)}`), track);
+  b.append(el('span', 't', c.title), el('span', 'by', `${c.author}, ${day(c.date)}`));
   li.append(b); if (card === c.id) li.append(detail(c)); return li;
 }
 
@@ -40,7 +39,7 @@ function draw() {
     r.li.append(el('ul', 'kids', ...hit.slice(0, shown).map(kid)));
     if (hit.length > shown) { const m = el('button', 'more', `Show ${Math.min(20, hit.length - shown)} more`); m.type = 'button'; m.dataset.more = 1; r.li.append(m); }
   }
-  $('count').textContent = !w.length ? 'Open a row to see its posts.' : total ? `${total} ${total === 1 ? 'post matches' : 'posts match'}, lit up below.` : 'No post matches. Try one word from the title.';
+  $('count').textContent = !w.length ? 'Open a row to see its posts, or a post to see what broke.' : total ? `${total} ${total === 1 ? 'post matches' : 'posts match'}, lit up below.` : 'No post matches. Try one word from the title.';
 }
 
 function build() {
@@ -56,7 +55,6 @@ function build() {
   });
   const most = Math.max(...rows.map(r => r.cards.length));
   rows.forEach(r => r.track.style.setProperty('--k', D.posts / most));
-  $('top').textContent = `Most common: ${rows.slice(0, 2).map(r => `${r.id === 'silent_tool' ? 'a tool failed quietly' : r.id === 'wasted_tokens' ? 'too much text sent to the model' : r.name.toLowerCase()} (${r.cards.length})`).join(' and ')}.`;
   $('bars').replaceChildren(...rows.map(r => r.li));
 }
 
@@ -90,7 +88,7 @@ fetch('cards.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).t
   D = d; names = Object.fromEntries(d.categories.map(c => [c.id, c.name]));
   d.cards.forEach(c => { c.text = `${c.title} ${c.author} ${c.what} ${c.quote} ${names[c.main]}`.toLowerCase(); });
   $('n-posts').textContent = d.posts; build(); skyline();
-  $('unsure-note').replaceChildren(el('span', 'wide', 'Each bar starts where the last one ended, like spans in a trace. '), `The agent read every post twice. Only the ${d.sure} where it gave the same answer both times are counted by kind.`);
+  $('top').textContent = `It read each one twice. The ${d.sure} where both readings agreed are counted by kind; for the other ${d.not_sure} it is not sure.`;
   const e = d.example, c = d.check, v = d.versions;
   $('v1-share').textContent = pct(e.v1.share); $('v2-share').textContent = 'all'; $('v1-what').textContent = e.v1.what; $('v2-what').textContent = e.v2.what;
   $('ex-link').textContent = e.title; $('ex-link').href = e.url;
@@ -103,5 +101,6 @@ fetch('cards.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).t
   $('q').oninput = () => { card = null; shown = STEP; const w = words(); open = w.length ? (rows.find(r => r.cards.some(c => w.every(x => c.text.includes(x)))) || {}).id ?? null : null; draw(); };
   const linked = d.cards.find(c => c.id === +location.hash.slice(1));
   if (linked) { open = linked.row; card = linked.id; shown = Math.max(STEP, rows.find(r => r.id === open).cards.indexOf(linked) + 1); }
+  else { open = rows[0].id; shown = PEEK; }
   draw(); if (linked) document.querySelector(`[data-card="${card}"]`).scrollIntoView({ block: 'center' });
 }).catch(() => { $('count').textContent = 'The cards did not load. Reload the page to try again.'; });

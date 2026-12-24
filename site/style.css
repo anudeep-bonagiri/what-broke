@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:
 #stage{color-scheme:dark;background:var(--ink);color:var(--pale);padding:1.5rem 0 2rem;min-height:100svh}
 header,#tree{max-width:76rem;margin-inline:auto;padding-inline:var(--pad)}
 h1{font-size:clamp(2rem,1.2rem + 3.6vw,3.9rem);letter-spacing:-.03em}
-#lede{margin-top:.65rem;max-width:38rem;color:var(--soft);line-height:1.4}
+#lede{margin-top:.65rem;max-width:42rem;color:#c6d3dc;line-height:1.4}
 #search{margin:1.1rem 0 .9rem}
 #q{width:100%;height:3rem;padding:0 1rem;border:1px solid #5b7182;border-radius:6px;background:var(--ink-2);color:var(--pale);font:inherit;appearance:none}
 #q::placeholder{color:var(--soft);opacity:1}
@@ -35,7 +35,7 @@ h1{font-size:clamp(2rem,1.2rem + 3.6vw,3.9rem);letter-spacing:-.03em}
 .n,b,#n-posts{font-variant-numeric:tabular-nums}
 .n{font:500 .9375rem/1 var(--mono);text-align:right}
 .track{position:relative;height:.6rem;grid-column:1/-1}
-/* Phone: bars start at the left so lengths compare. Wide screens: each starts where the last ended, like a trace. */
+/* Bars all start at the left so lengths compare. */
 .fill,.tick{position:absolute;inset-block:0;left:calc((var(--x) - var(--x0,0))*var(--k,1)*100%);width:max(3px,calc(var(--w)*var(--k,1)*100%))}
 .fill{background:var(--span);border-radius:1.5px;transition:opacity .18s ease-out}
 .unsure>.bar .fill{background:repeating-linear-gradient(135deg,var(--span) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1.5px var(--span)}
@@ -45,8 +45,6 @@ h1{font-size:clamp(2rem,1.2rem + 3.6vw,3.9rem);letter-spacing:-.03em}
 .searching .fill{opacity:.3}
 .searching .bar[aria-expanded=true] .fill{background-color:var(--span)}
 .searching .none{opacity:.45}
-@media (max-width:51.99rem){.wide{display:none}}
-#unsure-note{margin-top:.9rem;max-width:44rem;font-size:.9375rem;line-height:1.4;color:var(--soft)}
 
 /* Posts inside a row, drawn as child spans */
 .kids{padding:0 0 .7rem .25rem}
@@ -57,7 +55,6 @@ h1{font-size:clamp(2rem,1.2rem + 3.6vw,3.9rem);letter-spacing:-.03em}
 .kid>button{display:block;width:100%;min-height:2.75rem;padding:.5rem 0}
 .kid .t{display:block;line-height:1.25;overflow-wrap:anywhere}
 .kid .by{display:block;margin-top:.1rem;font-size:.875rem;color:var(--soft);line-height:1.3}
-.kid .track{display:none}
 .kid>[aria-expanded=true] .t{color:var(--accent)}
 .kid:has(.detail){padding-bottom:.8rem}
 .detail{margin:.1rem 0 0;padding:.9rem 1rem 1rem;background:var(--ink-2);border-radius:6px;overflow-wrap:anywhere}
@@ -101,17 +98,15 @@ footer p+p{margin-top:.4rem}
 @media (hover:hover){.bar:hover .name,.kid>button:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}}
 @media (min-width:52rem){
   :root{--pad:2.5rem}
-  .track{--x0:0!important;--k:1!important}
   #stage{padding:3rem 0 3rem}
+  #lede{font-size:1.1875rem}
+  header,#tree{max-width:64rem}
   #search{display:grid;grid-template-columns:minmax(0,30rem) 1fr;align-items:center;gap:1.25rem;margin:1.5rem 0 1.25rem}
   #count{margin:0;min-height:0}
   .bar{grid-template-columns:1.1rem calc(var(--name) - 1.45rem) 1fr var(--num);min-height:2.4rem;padding:.2rem 0}
   .bar .track{grid-column:3;grid-row:1;height:.95rem}
   .bar .n{grid-column:4}
-  .kid>button{display:grid;grid-template-columns:calc(var(--name) - 1.4rem) 1fr var(--num);column-gap:.35rem;align-items:start;min-height:0}
-  .kid .t,.kid .by{grid-column:1;padding-right:1rem}
-  .kid .track{display:block;grid-column:2;grid-row:1/3;height:.95rem;margin-top:.15rem}
-  .detail{display:grid;grid-template-columns:1fr 1fr;column-gap:2.5rem;margin-left:calc(var(--name) - 1.05rem);margin-right:var(--num);padding:1.1rem 1.25rem}
+  .detail{display:grid;grid-template-columns:1fr 1fr;column-gap:2.5rem;padding:1.1rem 1.25rem}
   .detail .either,.detail a{grid-column:1/-1}
   .detail blockquote{margin:0}
   section{padding-top:6.5rem}
