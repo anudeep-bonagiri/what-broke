@@ -4,9 +4,9 @@
 
 [See it live](https://anudeepb.tech/hackathon/sentry-devto)
 
-![Every submission drawn as a page, sorting into rows by what broke](docs/img/page.png)
+![Every submission drawn as a page, sorting into rows by what broke](docs/img/clip.gif)
 
-An agent that read 528 entries in DEV's Sentry Agent Tracing Challenge (every tagged post over 500 characters that mentions Sentry, up to Dec 24, 2026) and noted the main thing that went wrong in each one. Then its own traces showed it had been judging posts it had not finished.
+An agent that read 531 entries in DEV's Sentry Agent Tracing Challenge (every tagged post over 500 characters that mentions Sentry, up to Dec 24, 2026) and noted the main thing that went wrong in each one. Then its own traces showed it had been judging posts it had not finished.
 
 Every agent run is traced in Sentry: one trace per reading, with a span for each model call and each tool call.
 
@@ -64,7 +64,7 @@ The first 456 posts were read before two later changes: ending the run once the 
 
 The posts themselves are not in this repo. `python3 research/corpus.py` collects them from DEV's public API into `data/raw/corpus.json`. It needs no key.
 
-The first full run covered 456 posts. The other 72 were added later, after a filter that only kept posts opening with the template line turned out to be dropping real entries. The scores and the Sentry screenshots are from the first 456.
+The first full run covered 456 posts. The other 75 were added later, after a filter that only kept posts opening with the template line turned out to be dropping real entries. The scores and the Sentry screenshots are from the first 456.
 
 The scored runs and the full batch ran on sentry-sdk 3.2.0b1. The pinned version is 3.1.0, checked with one full read.
 
@@ -74,4 +74,4 @@ The scored runs and the full batch ran on sentry-sdk 3.2.0b1. The pinned version
 
 ## Your card
 
-If you wrote one of these posts and want your card changed or removed, leave a comment on the What Broke post on DEV. Removed ids go in `data/removed.json`. Two posts are there because their authors took them down, so the page shows 526.
+If you wrote one of these posts and want your card changed or removed, leave a comment on the What Broke post on DEV. Removed ids go in `data/removed.json`. Two posts are there because their authors took them down, so the page shows 529.
