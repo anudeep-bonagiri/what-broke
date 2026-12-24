@@ -50,7 +50,7 @@ const Scene = (canvas, count) => {
   const now = i => { const e = ease(i); return [0, 1, 2, 3].map(k => A[i * 4 + k] + (B[i * 4 + k] - A[i * 4 + k]) * e); };
   const project = (x, y) => { let px = x - centre[0], py = y - centre[1]; const z1 = px * Math.sin(rot[1]); px *= Math.cos(rot[1]); const z = z1 * Math.cos(rot[0]) + py * Math.sin(rot[0]), yy = py * Math.cos(rot[0]) - z1 * Math.sin(rot[0]), k = 1500 / (1500 - z); return [centre[0] + px * k, centre[1] + yy * k, k]; };
   const frame = ms => {
-    const dt = Math.min(.05, (ms - last) / 1000 || .016); last = ms;
+    const dt = Math.min(.05, Math.max(0, ms - last) / 1000); // a frame can be stamped earlier than the click that woke it last = ms;
     t = Math.min(1, t + dt * speed);
     if (scan < count) { scan = Math.min(count, scan + dt * count / 7); onScan(Math.floor(scan)); }
     let still = true;

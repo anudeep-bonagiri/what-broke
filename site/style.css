@@ -44,6 +44,8 @@ h1{font-size:clamp(2.35rem,1.2rem + 4.4vw,5.1rem);font-weight:600;letter-spacing
 #leaf #limb,#leaf .corner{transition:transform .35s ease-out;transform-origin:172px 140px}
 [data-step="3"] #leaf .corner{transform:scale(1.25)}
 #says{margin-bottom:1.1rem;padding:.4rem .7rem;background:var(--pale);color:var(--ink);border-radius:6px;font-size:.9375rem;font-weight:500;line-height:1.25;font-variant-numeric:tabular-nums}
+#found{display:block;max-width:15.5rem;font-weight:400;font-size:.875rem;line-height:1.3;overflow-wrap:anywhere}
+#found:empty{display:none}
 #tip{position:absolute;z-index:3;width:min(20rem,calc(100% - 2*var(--pad)));padding:.75rem .9rem;background:var(--pale);color:var(--ink);border-radius:6px;line-height:1.3}
 #tip b,#tip span,#tip i{display:block;overflow-wrap:anywhere}
 #tip span{margin-top:.15rem;font-size:.875rem;color:var(--mute)}#tip i{margin-top:.45rem;font-style:normal;font-size:.9375rem}
@@ -139,6 +141,7 @@ footer p+p{margin-top:.4rem}
 @media (min-width:52rem){
   :root{--pad:clamp(2.5rem,5vw,5rem)}
   .panel{right:auto;width:min(39%,38rem);top:clamp(2.5rem,13svh,8rem)}
+  h1{font-size:clamp(3rem,5vw,4.9rem)}
   .panel p{font-size:1.1875rem}
   #leaf{bottom:2.25rem}#leaf svg{width:8rem}#says{margin-bottom:2.2rem}
   #labels span{font-size:1.0625rem}#labels b{font-size:1rem}

@@ -107,7 +107,12 @@ function story() {
     const w = b.w / N; $('line').style.cssText = `left:${b.x}px;width:${b.w}px;top:${b.y + stop / longest * b.h}px`;
     return pages.map((c, i) => { const h = c.len / longest * b.h; return [b.x + (ranks[i] + .5) * w, b.y + h / 2, Math.max(w * .8, .7), h, all ? 1 : Math.min(1, stop / c.len)]; });
   };
-  const say = () => { $('says').textContent = [read < N ? `Reading ${read} of ${N}` : `Read all ${N}`, 'Sorted by what broke', 'I only got this far', 'Every page, this time'][step]; };
+  const touch = matchMedia('(hover: none)').matches; let beat = -1, found = '';
+  const say = () => {
+    if (Math.floor(read / N * 7) !== beat) { beat = Math.floor(read / N * 7); const c = pages[Math.min(read, N - 1)]; found = c.sure ? `\u201c${c.title.length > 58 ? c.title.slice(0, 56).trim() + '\u2026' : c.title}\u201d ${names[c.main]}.` : found; }
+    $('found').textContent = step ? '' : read < N ? found : `${touch ? 'Tap' : 'Point at'} any page to see what broke.`;
+    $('says').firstChild.data = [read < N ? `Reading ${read} of ${N}` : `Read all ${N}`, 'Sorted by what broke', 'I only got this far', 'Every page, this time'][step];
+  };
   const face = () => {
     const m = document.querySelector('#leaf #mouth path'), p = document.querySelector('#leaf .p'); if (!m) return;
     m.setAttribute('d', step === 2 ? 'M106 116 Q116 107 126 116' : 'M106 110 Q116 120 126 110');
