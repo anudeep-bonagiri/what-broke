@@ -5,69 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Broke: what went wrong in the Sentry challenge entries</title>
 <meta name="description" content="An agent read the entries in DEV's Sentry Agent Tracing Challenge and noted what broke in each one. Search them all.">
-<meta name="theme-color" content="#f1f3f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121a22" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#14202a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="What broke in 454 traced AI agents">
 <meta property="og:description" content="An agent read the entries in DEV's Sentry Agent Tracing Challenge and noted what broke in each one.">
 <meta property="og:image" content="og.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/familjen-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>What broke in <span id="n-posts">all the</span> traced AI agents</h1>
-  <p id="lede">What Broke is an agent that read the entries in DEV's Sentry Agent Tracing Challenge and noted the main thing that went wrong in each. Pick a row to see its posts.</p>
-</header>
-<main>
-  <section id="totals" aria-label="What broke, by kind">
-    <p id="axis" aria-hidden="true"><span>0</span><span id="axis-end"></span></p>
+<div id="stage">
+  <header>
+    <h1>What broke in <span id="n-posts">all these</span> traced AI agents</h1>
+    <p id="lede">An agent read the entries in DEV's Sentry challenge and noted the main thing that went wrong in each. <span id="top"></span></p>
+    <div id="search">
+      <label for="q" class="sr">Search a title, author or problem</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search a title, author or problem">
+      <p id="count" role="status"></p>
+    </div>
+  </header>
+  <main id="tree" aria-label="What broke, by kind">
     <ol id="bars"></ol>
     <p id="unsure-note"></p>
-  </section>
-  <section id="find">
-    <h2>Find an entry</h2>
-    <label for="q">Title, author or problem</label>
-    <input id="q" type="search" autocomplete="off" placeholder="retry loop">
-    <div id="status">
-      <p id="count" role="status"></p>
-      <button id="clear" type="button" hidden>Show every kind</button>
-    </div>
-    <ul id="cards"></ul>
-    <button id="more" type="button" hidden>Show more</button>
-  </section>
-  <section id="wrong">
-    <h2>How often this page is wrong</h2>
-    <p id="accuracy"></p>
-    <ul id="checks"></ul>
-    <p>The agent reads each post twice, with the list of answers in opposite orders. If the two readings differ, the card says "not sure" and shows both. No person checked the cards one by one.</p>
-  </section>
-  <section id="own-bug">
-    <h2>What broke in the agent that made this</h2>
-    <p>Its first version stopped at 5,000 characters. Most posts are longer, so it often never reached the part that explains the failure. The traces show how much of each post was loaded.</p>
-    <div id="versions">
-      <article>
-        <h3>First version</h3>
-        <p class="share"><b id="v1-share"></b> of the post loaded</p>
-        <div class="track" aria-hidden="true"><span id="v1-bar"></span></div>
-        <p id="v1-what"></p>
-      </article>
-      <article>
-        <h3>Second version</h3>
-        <p class="share"><b id="v2-share"></b> of the post loaded</p>
-        <div class="track" aria-hidden="true"><span id="v2-bar"></span></div>
-        <p id="v2-what"></p>
-      </article>
-    </div>
-    <p>Both read <a id="ex-link" target="_blank" rel="noopener noreferrer"></a>.</p>
-    <p id="twist"></p>
-  </section>
-</main>
+  </main>
+</div>
+
+<section id="own-bug">
+  <h2>The agent that made this had the same kind of bug</h2>
+  <p id="missed"></p>
+  <div id="switch" role="group" aria-label="Which run to show">
+    <button type="button" data-run="first" aria-pressed="true">First run</button>
+    <button type="button" data-run="now" aria-pressed="false">Now</button>
+  </div>
+  <figure id="skyline" data-run="first">
+    <svg id="cols" preserveAspectRatio="none" role="img" aria-label="Every post as a column, longest first. In the first run everything past 5,000 characters was left unread."></svg>
+    <div id="cut"><span>Stopped here, at 5,000 characters</span></div>
+    <figcaption>Each column is one post. Longer posts hang lower.</figcaption>
+  </figure>
+  <div id="versions">
+    <article><h3>First version, <b id="v1-share"></b> of the post read</h3><p id="v1-what"></p></article>
+    <article><h3>Now, <b id="v2-share"></b> read</h3><p id="v2-what"></p></article>
+  </div>
+  <p class="small">Two readings of <a id="ex-link" target="_blank" rel="noopener noreferrer"></a></p>
+</section>
+
+<section id="wrong">
+  <h2>Reading everything did not make it more accurate</h2>
+  <p id="twist"></p>
+  <ul id="checks"></ul>
+  <p>So it reads each post twice, with the list of answers in opposite orders. When the two readings disagree, the card shows both. The stronger model is the yardstick here. No person checked the cards one by one.</p>
+</section>
+
 <footer>
-  <p>Every card links to its author's post. Wrote one and want your card changed or removed? Leave a comment on the What Broke post on DEV.</p>
+  <p>What Broke runs on Claude Haiku 5.5 through the Claude Agent SDK. Every reading is traced in Sentry.</p>
+  <p>Wrote one of these and want your card changed or removed? Leave a comment on the What Broke post on DEV.</p>
   <p id="read-on"></p>
 </footer>
-<nav id="dock" aria-label="Search"><a href="#find" id="go-find">Find an entry</a></nav>
 <script src="app.js"></script>
 </body>
 </html>
