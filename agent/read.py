@@ -117,13 +117,14 @@ async def twice(post, version):
     if not b["card"]:
         return b
     a.update(second=b["card"], second_trace=b["trace"], agree=a["card"]["main"] == b["card"]["main"], usd=(a["usd"] or 0) + (b["usd"] or 0), secs=round(a["secs"] + b["secs"], 2))
-    for k in ("model_calls", "tool_calls", "input", "output", "rejected"):
+    for k in ("model_calls", "tool_calls", "input", "output", "rejected", "usd_sent"):
         a[k] += b[k]
     return a
 
 
 async def main(version, which):
-    posts = [p for p in json.loads((ROOT / "data/raw/corpus.json").read_text()) if len(p["body"]) > 500]
+    gone = set(json.loads((ROOT / "data/removed.json").read_text()))
+    posts = [p for p in json.loads((ROOT / "data/raw/corpus.json").read_text()) if len(p["body"]) > 500 and p["id"] not in gone]
     s = json.loads((ROOT / "data/label_sample.json").read_text())
     want = {"tune": set(s["tune"] + s["tune_more"]), "held": set(s["held_out"] + s["held_out_more"]), "all": {p["id"] for p in posts}}[which]
     out = ROOT / f"data/cards/{version}.jsonl"

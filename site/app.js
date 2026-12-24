@@ -149,7 +149,7 @@ function story() {
 // Two real traces of one post. Starts and lengths, in seconds, are read from the Sentry waterfall.
 const RUNS = [
   { name: 'First version', secs: 7.01, share: 'v1', status: 'card taken', spans: [['chat', 0, .818], ['read_post', .818, 0], ['chat', .82, 4.56], ['submit_card', 5.38, 0], ['chat', 5.38, 1.24]] },
-  { name: 'Now', secs: 5.10, share: 'v2', status: 'card taken', spans: [['chat', 0, 1.06], ['read_post', .82, 0], ['read_post', .97, 0], ['read_post', 1.06, 0], ['chat', 1.06, 2.23], ['submit_card', 3.29, 0], ['chat', 3.29, 1.43]] }];
+  { name: 'After the fix', secs: 5.10, share: 'v2', status: 'card taken', spans: [['chat', 0, 1.06], ['read_post', .82, 0], ['read_post', .97, 0], ['read_post', 1.06, 0], ['chat', 1.06, 2.23], ['submit_card', 3.29, 0], ['chat', 3.29, 1.43]] }];
 function replay() {
   const top = 7.01, parts = RUNS.map(r => {
     const e = D.example[r.share], reads = r.spans.filter(s => s[0] === 'read_post').map(s => s[1]), done = r.spans.find(s => s[0] === 'submit_card')[1];
