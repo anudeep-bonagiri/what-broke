@@ -39,7 +39,7 @@ function draw() {
     r.li.append(el('ul', 'kids', ...hit.slice(0, shown).map(kid)));
     if (hit.length > shown) { const m = el('button', 'more', `Show ${Math.min(20, hit.length - shown)} more of ${hit.length}`); m.type = 'button'; m.dataset.more = 1; r.li.append(m); }
   }
-  $('count').textContent = !w.length ? 'Open a row to see its posts, or a post to see what broke.' : total ? `${total} ${total === 1 ? 'post matches' : 'posts match'}, lit up below.` : 'No post matches. Try one word from the title.';
+  $('count').textContent = !w.length ? 'Open a row to see its posts, or a post to see its full card.' : total ? `${total} ${total === 1 ? 'post matches' : 'posts match'}, lit up below.` : 'No post matches. Try one word from the title.';
 }
 
 function build() {
