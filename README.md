@@ -41,8 +41,6 @@ Reading the whole post did not make the answers measurably better. v2 corrected 
 
 To open the page: `python3 -m http.server -d site 3111`, then go to http://localhost:3111. No key needed.
 
-To run the tests: `.venv/bin/python -m unittest discover tests`. No key needed.
-
 To run the agent, score it or rebuild the page you also need the posts, which are not in this repo (see below).
 
 You need Python 3.12, a Claude login for the Agent SDK, and a Sentry DSN in `.env.local` (see `.env.example`).
@@ -56,7 +54,11 @@ set -a; . ./.env.local; set +a
 python3 site/build.py
 ```
 
-The posts themselves are not in this repo. `research/corpus.py` shows how they were collected, and it depends on a private tool, so you will need your own copy of the posts in `data/raw/corpus.json`: a list of `{id, title, url, user, date, body}`.
+The tests need the install above but no key: `.venv/bin/python -m unittest discover tests`.
+
+The scored and published v4 run was made before two later changes: ending the run once the card is saved, and shortening the name of the last answer to "Something else". A new run will not match card for card.
+
+The posts themselves are not in this repo. `research/corpus.py` shows how they were collected, from a list of entries made in an earlier step that is not in this repo. It depends on a private tool, so you will need your own copy of the posts in `data/raw/corpus.json`: a list of `{id, title, url, user, date, body}`.
 
 The scored runs and the full batch ran on sentry-sdk 3.2.0b1. The pinned version is 3.1.0, checked with one full read.
 

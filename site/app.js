@@ -80,7 +80,7 @@ function skyline() {
     $('skyline').dataset.run = run;
     $('switch').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.run === run));
     $('missed').textContent = run === 'first'
-      ? `Its first run stopped partway through ${D.first_run.cut} of these ${D.posts} posts and never saw ${pct(D.first_run.missed)} of the text. It still filled in a card for every one. That makes it a "${names.bad_data.toLowerCase()}" bug: cut off before the model saw it.`
+      ? `Its first run stopped partway through ${D.first_run.cut} of these ${D.posts} posts and never saw ${pct(D.first_run.missed)} of the text. It still gave an answer for every one. That makes it a "${names.bad_data.toLowerCase()}" bug: cut off before the model saw it.`
       : `Now it gets the post in pages, and a card is refused until every page is read. All ${D.posts} posts were read to the end.`;
   };
   $('switch').onclick = e => { const b = e.target.closest('button'); if (b) say(b.dataset.run); }; say('first');
