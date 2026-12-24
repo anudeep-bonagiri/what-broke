@@ -34,6 +34,8 @@ one = {v: next(r for r in map(json.loads, (R / f"data/cards/{v}.jsonl").open()) 
 out["example"] = {"title": posts[EX]["title"], "url": posts[EX]["url"], **{v: {"share": r["share_loaded"], "what": r["card"]["what_broke"], "trace": r["trace"]} for v, r in one.items()}}
 lens = [c["len"] for c in cards]
 out["first_run"] = {"stop": 5000, "cut": sum(n > 5000 for n in lens), "missed": round(1 - sum(min(n, 5000) for n in lens) / sum(lens), 3)}
+rows_all = [r for r in rows if r.get("second")]
+out["runs"] = {"posts": len(rows), "readings": len(rows) + len(rows_all), "refused": sum(len(r["rejected"]) for r in rows)}
 out["versions"] = {"same": [S["v1"]["same_main"], S["v2"]["same_main"]], "fixed": S["v2_fixed_vs_v1"], "broke": S["v2_broke_vs_v1"], "section": [S["failure_section"][k] for k in ("v1_reached", "v2_reached", "posts_with_one")]}
 (R / "site/cards.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
 print(f"{len(cards)} cards, {out['sure']} where both readings agree, {out['not_sure']} not sure, {(R / 'site/cards.json').stat().st_size // 1024} KB")

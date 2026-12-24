@@ -3,64 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What Broke: what went wrong in the Sentry challenge entries</title>
-<meta name="description" content="An agent read the entries in DEV's Sentry Agent Tracing Challenge and noted what broke in each one. Search them all.">
+<title>What Broke: I went through every submission to this hackathon</title>
+<meta name="description" content="My agent read every post in DEV's Sentry Agent Tracing Challenge and noted what broke in each one. Then Sentry showed me my agent was broken too.">
 <meta name="theme-color" content="#14202a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="What broke in 454 traced AI agents">
-<meta property="og:description" content="An agent read the entries in DEV's Sentry Agent Tracing Challenge and noted what broke in each one.">
+<meta property="og:title" content="I went through every submission to this hackathon">
+<meta property="og:description" content="Here is what broke in each one. Then Sentry showed me my own agent was broken too.">
 <meta property="og:image" content="og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/familjen-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/familjen-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="stage">
-  <header>
-    <h1>What broke in <span id="n-posts">all these</span> traced AI agents</h1>
-    <p id="lede">What Broke is an agent that read the entries in DEV's Sentry challenge and noted the main thing that went wrong in each. <span id="top"></span></p>
-    <div id="search">
-      <label for="q" class="sr">Search a title, author or problem</label>
-      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search a title, author or problem">
-      <p id="count" role="status"></p>
+<main>
+<div id="story">
+  <div id="stage">
+    <canvas id="wall" role="img" aria-label="Every submission drawn as one page. They sort into rows by what broke, then into columns by length."></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="line" aria-hidden="true"><span>My first run stopped here, 5,000 characters in</span></div>
+    <div id="panels">
+      <section class="panel on">
+        <h1>I went through every submission to this hackathon.</h1>
+        <p>Well, my agent did. It read all <b data-n="posts"></b> posts in the Sentry challenge so far, and wrote down what broke in each one.</p>
+        <div class="acts"><a class="go" href="#find">Find yours</a><a class="also" href="#traces">See the traces</a></div>
+      </section>
+      <section class="panel">
+        <h2>Two things break more than anything else.</h2>
+        <p>The biggest piles are <b data-n="first"></b> and <b data-n="second"></b>. My agent read each post twice. Where its two readings disagreed, the post goes in the last pile, not sure.</p>
+      </section>
+      <section class="panel">
+        <h2>Then I traced my own agent. It was broken too.</h2>
+        <p>Each column is a post, as long as it really is. My first run stopped 5,000 characters in, so it never sees the dark part, <b data-n="missed"></b> of the text. It gave a neat answer every time anyway.</p>
+      </section>
+      <section class="panel">
+        <h2>So now it cannot answer until it reaches the last page.</h2>
+        <p>The tool that takes the answer refuses it until every page has been read. All <b data-n="read"></b> posts, read to the end, twice.</p>
+      </section>
     </div>
-  </header>
-  <main id="tree" aria-label="What broke, by kind">
-    <ol id="bars"></ol>
-  </main>
+    <div id="leaf"><div id="leaf-art"></div><p id="says" role="status"></p></div>
+    <button id="tip" type="button" hidden><b></b><span></span><i></i></button>
+  </div>
 </div>
 
-<section id="own-bug">
-  <h2>The agent that made this had the same kind of bug</h2>
-  <p id="missed"></p>
-  <div id="switch" role="group" aria-label="Which run to show">
-    <button type="button" data-run="first" aria-pressed="true">First run</button>
-    <button type="button" data-run="now" aria-pressed="false">Now</button>
-  </div>
-  <figure id="skyline" data-run="first">
-    <svg id="cols" preserveAspectRatio="none" role="img" aria-label="Every post as a column, longest first. In the first run everything past 5,000 characters was left unread."></svg>
-    <div id="cut"><span>Stopped here, at 5,000 characters</span></div>
-    <figcaption>Each column is one post. Longer posts hang lower.</figcaption>
-  </figure>
-  <div id="versions">
-    <article><h3>First version, <b id="v1-share"></b> of the post read</h3><p id="v1-what"></p></article>
-    <article><h3>Now, <b id="v2-share"></b> read</h3><p id="v2-what"></p></article>
-  </div>
-  <p class="small">Two readings of <a id="ex-link" target="_blank" rel="noopener noreferrer"></a></p>
+<section id="traces">
+  <h2>Same post, two traces</h2>
+  <p>Both runs ended with status <code>ok</code>. Only one had read the post. The timings are the real ones from Sentry.</p>
+  <button id="play" type="button">Play both runs</button>
+  <div id="runs"></div>
+  <p class="small">The post is <a id="ex-link" target="_blank" rel="noopener noreferrer"></a></p>
 </section>
+
+<section id="learned">
+  <h2>What Sentry showed me that the answers didn't</h2>
+  <ol>
+    <li><b>42%</b><div><h3>The share of that post it had read</h3><p>I added one number to every trace, <code>post.share_loaded</code>. One search finds every answer written on half a post.</p></div></li>
+    <li><b>47%</b><div><h3>Input tokens I was wasting</h3><p>Reading a run as a conversation showed one extra model call after the answer was saved. It sent the whole post again, just to say it was done.</p></div></li>
+    <li><b>72×</b><div><h3>A jump on a tiny question</h3><p>The second model call was 72 times bigger than the first, though the SDK had listed only one tool. One setting made it stop.</p></div></li>
+  </ol>
+</section>
+
+<div id="finder"><section id="find">
+  <h2>Find yours</h2>
+  <div id="search">
+    <label for="q" class="sr">Search a title, author or problem</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Your DEV username, title or problem">
+    <p id="count" role="status"></p>
+  </div>
+  <ol id="bars"></ol>
+</section></div>
 
 <section id="wrong">
   <h2>Reading everything did not make it more accurate</h2>
   <p id="twist"></p>
   <ul id="checks"></ul>
-  <p>So it reads each post twice, with the list of answers in opposite orders. When the two readings disagree, the card shows both. The stronger model is the yardstick here. No person checked the cards one by one.</p>
+  <p>So when its two readings disagree, the card shows both. The stronger model is the yardstick here. No person checked the cards one by one.</p>
 </section>
-
+</main>
 <footer>
-  <p>What Broke runs on Claude Haiku 5.5 through the Claude Agent SDK. Every reading is traced in Sentry.</p>
-  <p>Wrote one of these and want your card changed or removed? Leave a comment on the What Broke post on DEV.</p>
-  <p id="read-on"></p>
+  <p>Built by <a href="https://anudeepb.tech">Anudeep Bonagiri</a> for the <a href="https://dev.to/challenges/sentry-2026-12-02" target="_blank" rel="noopener">Sentry Agent Tracing Challenge</a>. <a href="https://github.com/anudeep-bonagiri/what-broke" target="_blank" rel="noopener">Read the code</a>. It runs on Claude Haiku 5.5 through the Claude Agent SDK, and every reading is traced in Sentry.</p>
+  <p>Wrote one of these and want your card changed or removed? <a href="https://github.com/anudeep-bonagiri/what-broke/issues" target="_blank" rel="noopener">Tell me here</a>. <span id="read-on"></span></p>
 </footer>
+<script src="scene.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

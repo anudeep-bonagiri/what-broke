@@ -1,8 +1,12 @@
 # What Broke
 
-![A bar for each kind of failure](docs/img/page.png)
+**I went through every submission to this hackathon. Well, my agent did.**
 
-An agent that read 456 entries in DEV's Sentry Agent Tracing Challenge (every one with readable text on Dec 23, 2026) and noted the main thing that went wrong in each one. The page lets you search the cards and see which failures come up most.
+[See it live](https://anudeepb.tech/hackathon/sentry-devto)
+
+![Every submission drawn as a page, sorting into rows by what broke](docs/img/page.png)
+
+An agent that read 528 entries in DEV's Sentry Agent Tracing Challenge (every tagged post over 500 characters that mentions Sentry, up to Dec 24, 2026) and noted the main thing that went wrong in each one. Then its own traces showed it had been judging posts it had not finished.
 
 Every agent run is traced in Sentry: one trace per reading, with a span for each model call and each tool call.
 
@@ -56,12 +60,18 @@ python3 site/build.py
 
 The tests need the install above but no key: `.venv/bin/python -m unittest discover tests`.
 
-The scored and published v4 run was made before two later changes: ending the run once the card is saved, and shortening the name of the last answer to "Something else". A new run will not match card for card.
+The first 456 posts were read before two later changes: ending the run once the card is saved, and shortening the name of the last answer to "Something else". A new run will not match card for card.
 
-The posts themselves are not in this repo. `research/corpus.py` shows how they were collected, from a list of entries made in an earlier step that is not in this repo. It depends on a private tool, so you will need your own copy of the posts in `data/raw/corpus.json`: a list of `{id, title, url, user, date, body}`.
+The posts themselves are not in this repo. `python3 research/corpus.py` collects them from DEV's public API into `data/raw/corpus.json`. It needs no key.
+
+The first full run covered 456 posts. The other 72 were added later, after a filter that only kept posts opening with the template line turned out to be dropping real entries. The scores and the Sentry screenshots are from the first 456.
 
 The scored runs and the full batch ran on sentry-sdk 3.2.0b1. The pinned version is 3.1.0, checked with one full read.
 
+## The page
+
+`site/scene.js` draws all the posts in 3D with plain WebGL2: one draw call, no library. `site/app.js` works out where each page goes. `tools/deploy.sh` puts it online.
+
 ## Your card
 
-If you wrote one of these posts and want your card changed or removed, leave a comment on the What Broke post on DEV. Removed ids go in `data/removed.json`. Two posts are there because their authors took them down, so the page shows 454.
+If you wrote one of these posts and want your card changed or removed, leave a comment on the What Broke post on DEV. Removed ids go in `data/removed.json`. Two posts are there because their authors took them down, so the page shows 526.
