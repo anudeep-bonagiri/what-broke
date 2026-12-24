@@ -6,7 +6,7 @@
 
 ![Every submission drawn as a page, sorting into rows by what broke](docs/img/clip.gif)
 
-An agent that read 529 entries in DEV's Sentry Agent Tracing Challenge (every tagged post over 500 characters that mentions Sentry, up to Dec 24, 2026) and noted the main thing that went wrong in each one. Then its own traces showed it had been judging posts it had not finished.
+An agent that read 530 entries in DEV's Sentry Agent Tracing Challenge (every tagged post over 500 characters that mentions Sentry, up to Dec 24, 2026) and noted the main thing that went wrong in each one. Then its own traces showed it had been judging posts it had not finished.
 
 Every agent run is traced in Sentry: one trace per reading, with a span for each model call and each tool call.
 
